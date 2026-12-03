@@ -1,20 +1,25 @@
+import { User } from '../models/User';
+
 export class UserForm {
-    constructor(public parent: Element) { }
+    constructor(public parent: Element, public Model: User) { }
 
     eventsMap(): { [key: string]: () => void } {
         return {
-            'click:button': this.onButtonClick
-        }
+            'click:.set-age': this.onSetAgeClick
+        };
     }
 
-    onButtonClick = (): void => {
-        console.log('Button clicked');
+    onSetAgeClick = (): void => {
+        this.Model.setRandomAge();
     }
 
     template(): string {
         return `
             <div>
                 <h1>User Form</h1>
+                <div> User Name: ${this.Model.get('name')}</div>
+                <div> User Age: ${this.Model.get('age')}</div>
+                <button class="set-age">Set Random Age</button>
             </div>
         `;
     }
