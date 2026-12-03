@@ -1,13 +1,13 @@
 import { User } from './models/User';
-
-const user = new User({ name: 'Stav alev', age: 36, id: 4321 });
+import { Collection } from './models/Collection';
 
 async function main() {
-   user.on('save', () => {
-      console.log('User was saved');
-   });
+  const collection = User.buildUserCollection();
+  collection.on('change', () => {
+    console.log(collection.models);
+  });
 
-   await user.save();
+  await collection.fetch();
 }
 
 main();
