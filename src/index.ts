@@ -1,13 +1,8 @@
-import { User } from './models/User';
-import { Collection } from './models/Collection';
+import { UserForm } from './views/UserForm';
 
-async function main() {
-  const collection = User.buildUserCollection();
-  collection.on('change', () => {
-    console.log(collection.models);
-  });
+const root = document.getElementById('root');
 
-  await collection.fetch();
+if (root) {
+    const userForm = new UserForm(root);
+    userForm.render();
 }
-
-main();
