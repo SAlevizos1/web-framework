@@ -1,5 +1,5 @@
 interface HasId {
-    id: number;
+    id?: number;
 }
 
 export class ApiSync<T extends HasId> {
@@ -12,10 +12,14 @@ export class ApiSync<T extends HasId> {
     }
 
     async save(data: T): Promise<T> {
-        const url = `${this.rootUrl}`;
+        const { id } = data;
+        const isExisting = typeof id === 'number';
+
+        // Existing record -> PUT /users/:id (update). New record -> POST /users (create).
+        const url = isExisting ? `${this.rootUrl}/${id}` : this.rootUrl;
 
         const response = await globalThis.fetch(url, {
-            method: 'POST',
+            method: isExisting ? 'PUT' : 'POST',
             body: JSON.stringify(data),
             headers: { 'Content-Type': 'application/json' },
         });
